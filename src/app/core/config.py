@@ -149,6 +149,31 @@ class CORSSettings(BaseSettings):
     CORS_HEADERS: list[str] = ["*"]
 
 
+class PayTechSettings(BaseSettings):
+    """PayTech payment gateway configuration"""
+    PAYTECH_API_KEY: SecretStr = SecretStr("")
+    PAYTECH_API_SECRET: SecretStr = SecretStr("")
+    PAYTECH_ENV: str = "prod"  # 'prod' or 'test'
+    APP_BASE_URL: str = "http://localhost:8000"  # Used for webhook callbacks
+    
+    @computed_field  # type: ignore[prop-decorator]
+    @property
+    def PAYTECH_BASE_URL(self) -> str:
+        """Get PayTech API base URL based on environment"""
+        if self.PAYTECH_ENV == "test":
+            return "https://test.paytech.sn/api"
+        return "https://paytech.sn/api"
+
+
+class ThinkificSettings(BaseSettings):
+    """Thinkific LMS platform configuration"""
+    THINKIFIC_API_KEY: SecretStr = SecretStr("")
+    THINKIFIC_SUBDOMAIN: str = ""  # Your Thinkific subdomain (e.g., 'myschool')
+    THINKIFIC_WEBHOOK_SECRET: SecretStr = SecretStr("")  # For webhook signature verification
+    THINKIFIC_SYNC_ENABLED: bool = True  # Enable/disable background sync
+    THINKIFIC_SYNC_INTERVAL_MINUTES: int = 60  # Sync interval in minutes
+
+
 class Settings(
     AppSettings,
     SQLiteSettings,
@@ -164,6 +189,8 @@ class Settings(
     CRUDAdminSettings,
     EnvironmentSettings,
     CORSSettings,
+    PayTechSettings,
+    ThinkificSettings,
 ):
     model_config = SettingsConfigDict(
         env_file=os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "..", ".env"),

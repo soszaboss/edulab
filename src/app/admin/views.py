@@ -5,10 +5,28 @@ from crudadmin.admin_interface.model_view import PasswordTransformer
 from pydantic import BaseModel, Field
 
 from ..core.security import get_password_hash
+from ..models.paytech.payment import Payment
+from ..models.paytech.transfer import Transfer
+from ..models.paytech.webhook import PaytechWebhook
 from ..models.post import Post
+from ..models.thinkific.course import ThinkificCourse
+from ..models.thinkific.enrollment import ThinkificEnrollment
+from ..models.thinkific.order import ThinkificOrder
+from ..models.thinkific.product import ThinkificProduct
+from ..models.thinkific.user import ThinkificUser
+from ..models.thinkific.webhook import ThinkificWebhook
 from ..models.tier import Tier
 from ..models.user import User
+from ..schemas.paytech.payment import PaymentUpdate
+from ..schemas.paytech.transfer import TransferUpdate
+from ..schemas.paytech.webhook import PaytechWebhookUpdate
 from ..schemas.post import PostUpdate
+from ..schemas.thinkific.course import ThinkificCourseUpdate
+from ..schemas.thinkific.enrollment import ThinkificEnrollmentUpdate
+from ..schemas.thinkific.order import ThinkificOrderUpdate
+from ..schemas.thinkific.product import ThinkificProductUpdate
+from ..schemas.thinkific.user import ThinkificUserUpdate
+from ..schemas.thinkific.webhook import ThinkificWebhookUpdate
 from ..schemas.tier import TierCreate, TierUpdate
 from ..schemas.user import UserCreate, UserCreateInternal, UserUpdate
 
@@ -58,4 +76,59 @@ def register_admin_views(admin: CRUDAdmin) -> None:
         create_schema=PostCreateAdmin,
         update_schema=PostUpdate,
         allowed_actions={"view", "create", "update", "delete"},
+    )
+
+    admin.add_view(
+        model=Payment,
+        update_schema=PaymentUpdate,
+        allowed_actions={"view", "update"},
+    )
+
+    admin.add_view(
+        model=Transfer,
+        update_schema=TransferUpdate,
+        allowed_actions={"view", "update"},
+    )
+
+    admin.add_view(
+        model=PaytechWebhook,
+        update_schema=PaytechWebhookUpdate,
+        allowed_actions={"view"},
+    )
+
+    # Thinkific LMS Models
+    admin.add_view(
+        model=ThinkificUser,
+        update_schema=ThinkificUserUpdate,
+        allowed_actions={"view", "update"},
+    )
+
+    admin.add_view(
+        model=ThinkificCourse,
+        update_schema=ThinkificCourseUpdate,
+        allowed_actions={"view", "update"},
+    )
+
+    admin.add_view(
+        model=ThinkificEnrollment,
+        update_schema=ThinkificEnrollmentUpdate,
+        allowed_actions={"view", "update"},
+    )
+
+    admin.add_view(
+        model=ThinkificProduct,
+        update_schema=ThinkificProductUpdate,
+        allowed_actions={"view", "update"},
+    )
+
+    admin.add_view(
+        model=ThinkificOrder,
+        update_schema=ThinkificOrderUpdate,
+        allowed_actions={"view", "update"},
+    )
+
+    admin.add_view(
+        model=ThinkificWebhook,
+        update_schema=ThinkificWebhookUpdate,
+        allowed_actions={"view"},
     )
